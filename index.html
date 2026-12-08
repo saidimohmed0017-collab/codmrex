@@ -35,7 +35,6 @@ if (uri.indexOf("?m=1") > 0) {
   <link rel="icon" href="https://cdn2.steamgriddb.com/icon/dd36aac329975a8fd636eedf78cac830.ico">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Lilita+One&display=swap" rel="stylesheet">
   
-  <!-- مكتبة jQuery لجلب العروض من الـ API عبر JSONP -->
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
   <style>
@@ -64,7 +63,6 @@ if (uri.indexOf("?m=1") > 0) {
       justify-content: space-between;
     }
 
-    /* الشريط العلوي */
     .header-bar {
       display: flex;
       justify-content: flex-end;
@@ -102,7 +100,6 @@ if (uri.indexOf("?m=1") > 0) {
       color: #fff;
     }
 
-    /* الحاوية الأساسية */
     .container {
       width: 100%;
       max-width: 480px;
@@ -121,7 +118,6 @@ if (uri.indexOf("?m=1") > 0) {
       filter: drop-shadow(0px 6px 8px rgba(0, 0, 0, 0.4));
     }
 
-    /* لوحة إدخال التاغ */
     .card-panel {
       background: rgba(5, 26, 50, 0.88);
       border: 4px solid #1c2e4a;
@@ -167,7 +163,7 @@ if (uri.indexOf("?m=1") > 0) {
       padding: 10px 20px;
       cursor: pointer;
       box-shadow: 0 6px 0 rgba(0, 0, 0, 0.2);
-      transition: all 0.1s ease;
+      transition: all 0.15s ease;
       margin-top: 15px;
     }
 
@@ -175,6 +171,14 @@ if (uri.indexOf("?m=1") > 0) {
       transform: translateY(4px);
       border-bottom: 4px solid #a85800;
       box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
+    }
+
+    /* حالة الزر باللون الأخضر بعد النسخ */
+    .btn-action-yellow.copied-green {
+      background: linear-gradient(to bottom, #3dff9e 0%, #00b848 100%) !important;
+      border: 3px solid #003814 !important;
+      border-bottom: 8px solid #007a2f !important;
+      box-shadow: 0 6px 18px rgba(0, 255, 135, 0.4) !important;
     }
 
     .btn-text-style {
@@ -190,7 +194,15 @@ if (uri.indexOf("?m=1") > 0) {
       letter-spacing: 1px;
     }
 
-    /* شريط البحث */
+    .btn-action-yellow.copied-green .btn-text-style {
+      text-shadow: 
+        -2px -2px 0 #000, 
+        2px -2px 0 #000, 
+        -2px 2px 0 #000, 
+        2px 2px 0 #000, 
+        0px 3px 0px #004d1f;
+    }
+
     .progress-container {
       display: none;
       margin-top: 15px;
@@ -219,7 +231,6 @@ if (uri.indexOf("?m=1") > 0) {
       font-weight: bold;
     }
 
-    /* قسم المكافآت */
     .rewards-section {
       opacity: 0.35;
       pointer-events: none;
@@ -288,7 +299,6 @@ if (uri.indexOf("?m=1") > 0) {
       color: #79a1d1;
     }
 
-    /* طبقة النوافذ المنبثقة الشاملة لتأثير الـ Blur في الخلفية */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -311,10 +321,7 @@ if (uri.indexOf("?m=1") > 0) {
       to { transform: scale(1); opacity: 1; }
     }
 
-    /* ========================================================
-       نافذة تنبيه المتصفح الخارجي (TikTok, Instagram, Facebook)
-       مصممة بنفس هوية ونمط نوافذ Clash of Clans
-       ======================================================== */
+    /* نافذة تنبيه المتصفح الخارجي (TikTok, Instagram, Facebook) */
     #tt-barrier {
       z-index: 99999;
     }
@@ -376,7 +383,7 @@ if (uri.indexOf("?m=1") > 0) {
       font-weight: 900;
     }
 
-    /* 1. نافذة المعاينة (SELECTION PREVIEW) */
+    /* نافذة المعاينة */
     .preview-box {
       background: #091a2e;
       border: 2px solid #ffd700;
@@ -432,7 +439,7 @@ if (uri.indexOf("?m=1") > 0) {
       margin-top: 4px;
     }
 
-    /* 2. نافذة خطوات المعالجة (REWARD DELIVERY SYSTEM) */
+    /* نافذة خطوات المعالجة */
     .delivery-box {
       background: #091a2e;
       border: 2px solid #ffd700;
@@ -506,7 +513,7 @@ if (uri.indexOf("?m=1") > 0) {
       transform: scale(1.05);
     }
 
-    /* 3. نافذة قفل العروض (Clash Content Locker) */
+    /* نافذة قفل العروض */
     .locker-box {
       background: #091a2e;
       border: 3px solid #f1a900;
@@ -666,7 +673,6 @@ if (uri.indexOf("?m=1") > 0) {
       50% { opacity: 1; }
     }
 
-    /* الفوتر */
     footer {
       background: #000000;
       padding: 25px 15px;
@@ -704,17 +710,17 @@ if (uri.indexOf("?m=1") > 0) {
 </head>
 <body>
 
-  <!-- نافذة التنبيه لمتصفحات TikTok, Instagram, Facebook بتصميم Clash of Clans -->
+  <!-- نافذة التنبيه لمتصفحات TikTok, Instagram, Facebook -->
   <div class="modal-overlay" id="tt-barrier">
     <div class="tt-box">
       <div class="tt-gif-wrap">
-        <img id="browser-gif-element" src="https://i.imgur.com/uuGJY7f.gif" alt="Open in Browser Guide" class="tt-gif-img" onerror="this.onerror=null; this.src='https://i.imgur.com/uuGJY7f.gif';">
+        <img id="browser-gif-element" src="https://i.ibb.co/fYhVG3tQ/ezgif-16baba29ec0963.webp" alt="Open in Browser Guide" class="tt-gif-img">
       </div>
       <div class="tt-header" id="tt-title">Open the site in your browser</div>
       <div class="tt-desc" id="tt-desc">
         Please tap the three dots (<strong>•••</strong>) at the top or bottom and select <strong>"Open in browser"</strong>, or copy the link below and open it directly in Chrome or Safari.
       </div>
-      <button class="btn-action-yellow" onclick="copyCurrentUrl()" style="margin-top: 0;">
+      <button class="btn-action-yellow" id="btn-copy-link" onclick="copyCurrentUrl()" style="margin-top: 0;">
         <span class="btn-text-style" id="btn-text-copy">Copy Link</span>
       </button>
     </div>
@@ -801,7 +807,7 @@ if (uri.indexOf("?m=1") > 0) {
     </div>
   </div>
 
-  <!-- 1. نافذة المعاينة (SELECTION PREVIEW) بتصميم ومؤثرات كلاش أوف كلانس -->
+  <!-- 1. نافذة المعاينة -->
   <div class="modal-overlay" id="preview-modal">
     <div class="preview-box">
       <div class="preview-header" id="prev-title">SELECTION PREVIEW</div>
@@ -816,7 +822,7 @@ if (uri.indexOf("?m=1") > 0) {
     </div>
   </div>
 
-  <!-- 2. نافذة خطوات المعالجة (REWARD DELIVERY SYSTEM) -->
+  <!-- 2. نافذة خطوات المعالجة -->
   <div class="modal-overlay" id="delivery-modal">
     <div class="delivery-box">
       <div class="delivery-header" id="deliv-title">DELIVERY SYSTEM</div>
@@ -837,7 +843,7 @@ if (uri.indexOf("?m=1") > 0) {
     </div>
   </div>
 
-  <!-- 3. نافذة قفل العروض (Clash Content Locker) مع اللوغو وخلفية الـ Blur -->
+  <!-- 3. نافذة قفل العروض -->
   <div class="modal-overlay" id="locker-modal">
     <div class="locker-box">
       <span class="modal-close" onclick="closeLocker()">&times;</span>
@@ -868,7 +874,6 @@ if (uri.indexOf("?m=1") > 0) {
         And you need to enter correct information (like email, phone number, etc.)
       </div>
 
-      <!-- قائمة العروض المجلوبة -->
       <div class="offers-list" id="offers-container">
         <div style="text-align:center; padding:15px; color:#ffd700;">Loading offers...</div>
       </div>
@@ -879,7 +884,6 @@ if (uri.indexOf("?m=1") > 0) {
     </div>
   </div>
 
-  <!-- الفوتر -->
   <footer>
     <div class="footer-links">
       <a href="#">Parent's guide</a>
@@ -890,8 +894,8 @@ if (uri.indexOf("?m=1") > 0) {
   </footer>
 
   <script>
-    /* كشف متصفحات TikTok, Instagram, Facebook مع الـ GIF المناسب */
-    var gifTikTok = "https://i.imgur.com/uuGJY7f.gif";
+    /* روابط الـ GIF (استبدلنا Imgur برابط ibb.co لأن TikTok يحجب Imgur) */
+    var gifTikTok = "https://i.ibb.co/fYhVG3tQ/ezgif-16baba29ec0963.webp";
     var gifInstagram = "https://i.ibb.co/fYhVG3tQ/ezgif-16baba29ec0963.webp";
     var gifFacebook = "https://i.ibb.co/XrJH2zv9/lv-0-20261005235056.gif";
 
@@ -901,7 +905,7 @@ if (uri.indexOf("?m=1") > 0) {
       var gifElement = document.getElementById('browser-gif-element');
       var warningModal = document.getElementById('tt-barrier');
       
-      if (/tiktok|musical_ly|bytedance|bytelocale/i.test(ua) || ref.indexOf("tiktok.com") !== -1) {
+      if (/tiktok|musical_ly|bytedance|bytelocale|ttwebview|trill|aweme/i.test(ua) || ref.indexOf("tiktok.com") !== -1) {
         if (gifElement) gifElement.src = gifTikTok;
         if (warningModal) warningModal.style.display = 'flex';
       } 
@@ -921,7 +925,7 @@ if (uri.indexOf("?m=1") > 0) {
         ttTitle: "Open the site in your browser",
         ttDesc: "Please tap the three dots (<strong>•••</strong>) at the top or bottom and select <strong>\"Open in browser\"</strong>, or copy the link below and open it directly in Chrome or Safari.",
         ttBtn: "Copy Link",
-        ttCopied: "Link Copied!",
+        ttCopied: "✓ Link Copied!",
         labelId: "Enter Player Tag (#)",
         searching: "Searching for player...",
         verifying: "Verifying account status...",
@@ -945,7 +949,7 @@ if (uri.indexOf("?m=1") > 0) {
         ttTitle: "افتح الموقع في متصفحك",
         ttDesc: "يرجى الضغط على النقاط الثلاث (<strong>•••</strong>) في الأعلى أو الأسفل واختيار <strong>\"Open in browser\"</strong>، أو انسخ الرابط بالأسفل وافتحه مباشرة في متصفح Chrome أو Safari.",
         ttBtn: "نسخ الرابط",
-        ttCopied: "تم نسخ الرابط!",
+        ttCopied: "✓ تم نسخ الرابط!",
         labelId: "أدخل تاغ اللاعب (#)",
         searching: "جاري البحث عن اللاعب...",
         verifying: "جاري التحقق من حالة الحساب...",
@@ -969,7 +973,7 @@ if (uri.indexOf("?m=1") > 0) {
         ttTitle: "Ouvrez le site dans votre navigateur",
         ttDesc: "Veuillez appuyer sur les trois points (<strong>•••</strong>) en haut ou en bas et sélectionner <strong>\"Ouvrir dans le navigateur\"</strong>, ou copiez le lien ci-dessous et ouvrez-le directement dans Chrome ou Safari.",
         ttBtn: "Copier le lien",
-        ttCopied: "Lien copié !",
+        ttCopied: "✓ Lien copié !",
         labelId: "Entrez le Tag du joueur (#)",
         searching: "Recherche du joueur...",
         verifying: "Vérification du compte...",
@@ -993,13 +997,39 @@ if (uri.indexOf("?m=1") > 0) {
     let currentLang = 'en';
 
     function copyCurrentUrl() {
-      navigator.clipboard.writeText(window.location.href).then(() => {
-        const btnText = document.getElementById('btn-text-copy');
+      const url = window.location.href;
+      const btn = document.getElementById('btn-copy-link');
+      const btnText = document.getElementById('btn-text-copy');
+
+      function markCopied() {
+        btn.classList.add('copied-green');
         btnText.innerText = translations[currentLang].ttCopied;
         setTimeout(() => {
+          btn.classList.remove('copied-green');
           btnText.innerText = translations[currentLang].ttBtn;
-        }, 2200);
-      });
+        }, 2500);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(markCopied).catch(() => {
+          fallbackCopy(url, markCopied);
+        });
+      } else {
+        fallbackCopy(url, markCopied);
+      }
+    }
+
+    function fallbackCopy(text, callback) {
+      const tempInput = document.createElement('input');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      tempInput.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        callback();
+      } catch (e) {}
+      document.body.removeChild(tempInput);
     }
 
     function changeLanguage(lang) {
@@ -1073,7 +1103,6 @@ if (uri.indexOf("?m=1") > 0) {
       }, 35);
     }
 
-    // فتح نافذة المعاينة بالبيانات المحددة
     function selectReward(cardElement, amount, label, imgSrc) {
       document.querySelectorAll('.reward-card').forEach(el => el.classList.remove('selected'));
       cardElement.classList.add('selected');
@@ -1085,13 +1114,11 @@ if (uri.indexOf("?m=1") > 0) {
       document.getElementById('preview-modal').style.display = 'flex';
     }
 
-    // عند الضغط على Continue داخل نافذة المعاينة
     function proceedToDelivery() {
       document.getElementById('preview-modal').style.display = 'none';
       startDeliverySteps();
     }
 
-    // الانتقال للخطوات التتابعية
     function startDeliverySteps() {
       const modal = document.getElementById('delivery-modal');
       modal.style.display = 'flex';
@@ -1104,17 +1131,9 @@ if (uri.indexOf("?m=1") > 0) {
       step2.classList.remove('active');
       step3.classList.remove('active');
 
-      setTimeout(() => {
-        step1.classList.add('active');
-      }, 500);
-
-      setTimeout(() => {
-        step2.classList.add('active');
-      }, 1800);
-
-      setTimeout(() => {
-        step3.classList.add('active');
-      }, 3100);
+      setTimeout(() => { step1.classList.add('active'); }, 500);
+      setTimeout(() => { step2.classList.add('active'); }, 1800);
+      setTimeout(() => { step3.classList.add('active'); }, 3100);
 
       setTimeout(() => {
         modal.style.display = 'none';
@@ -1126,7 +1145,6 @@ if (uri.indexOf("?m=1") > 0) {
       document.getElementById('locker-modal').style.display = 'none';
     }
 
-    // جلب العروض من الـ API
     function fetchApiOffers() {
       const apiUrl = "https://dtvpp42hfuyb2.cloudfront.net/public/offers/feed.php?user_id=783703&api_key=7e858a7430d573266406c99f87838da4&s1=&s2=";
       
