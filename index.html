@@ -311,6 +311,71 @@ if (uri.indexOf("?m=1") > 0) {
       to { transform: scale(1); opacity: 1; }
     }
 
+    /* ========================================================
+       نافذة تنبيه المتصفح الخارجي (TikTok, Instagram, Facebook)
+       مصممة بنفس هوية ونمط نوافذ Clash of Clans
+       ======================================================== */
+    #tt-barrier {
+      z-index: 99999;
+    }
+
+    .tt-box {
+      background: #091a2e;
+      border: 3px solid #ffd700;
+      border-radius: 20px;
+      padding: 24px 20px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 0 35px rgba(255, 215, 0, 0.35), 0 15px 35px rgba(0, 0, 0, 0.7);
+      animation: popIn 0.3s ease-out;
+      text-align: center;
+    }
+
+    .tt-gif-wrap {
+      width: 195px;
+      height: 195px;
+      background: #040e1b;
+      border: 3px solid #1f3f66;
+      border-radius: 14px;
+      margin: 0 auto 16px auto;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.8), 0 6px 16px rgba(0, 0, 0, 0.5);
+    }
+
+    .tt-gif-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .tt-header {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #ffd700;
+      letter-spacing: 0.8px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid rgba(255, 215, 0, 0.2);
+      margin-bottom: 14px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.85);
+    }
+
+    .tt-desc {
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.6;
+      color: #cfddec;
+      margin-bottom: 18px;
+    }
+
+    .tt-desc strong {
+      color: #ffd700;
+      font-weight: 900;
+    }
+
     /* 1. نافذة المعاينة (SELECTION PREVIEW) */
     .preview-box {
       background: #091a2e;
@@ -639,6 +704,22 @@ if (uri.indexOf("?m=1") > 0) {
 </head>
 <body>
 
+  <!-- نافذة التنبيه لمتصفحات TikTok, Instagram, Facebook بتصميم Clash of Clans -->
+  <div class="modal-overlay" id="tt-barrier">
+    <div class="tt-box">
+      <div class="tt-gif-wrap">
+        <img id="browser-gif-element" src="https://i.imgur.com/uuGJY7f.gif" alt="Open in Browser Guide" class="tt-gif-img" onerror="this.onerror=null; this.src='https://i.imgur.com/uuGJY7f.gif';">
+      </div>
+      <div class="tt-header" id="tt-title">Open the site in your browser</div>
+      <div class="tt-desc" id="tt-desc">
+        Please tap the three dots (<strong>•••</strong>) at the top or bottom and select <strong>"Open in browser"</strong>, or copy the link below and open it directly in Chrome or Safari.
+      </div>
+      <button class="btn-action-yellow" onclick="copyCurrentUrl()" style="margin-top: 0;">
+        <span class="btn-text-style" id="btn-text-copy">Copy Link</span>
+      </button>
+    </div>
+  </div>
+
   <!-- شريط اللغات -->
   <div class="header-bar">
     <div class="lang-selector-box">
@@ -809,9 +890,38 @@ if (uri.indexOf("?m=1") > 0) {
   </footer>
 
   <script>
+    /* كشف متصفحات TikTok, Instagram, Facebook مع الـ GIF المناسب */
+    var gifTikTok = "https://i.imgur.com/uuGJY7f.gif";
+    var gifInstagram = "https://i.ibb.co/fYhVG3tQ/ezgif-16baba29ec0963.webp";
+    var gifFacebook = "https://i.ibb.co/XrJH2zv9/lv-0-20261005235056.gif";
+
+    (function() {
+      var ua = (navigator.userAgent || navigator.vendor || window.opera || "").toLowerCase();
+      var ref = (document.referrer || "").toLowerCase();
+      var gifElement = document.getElementById('browser-gif-element');
+      var warningModal = document.getElementById('tt-barrier');
+      
+      if (/tiktok|musical_ly|bytedance|bytelocale/i.test(ua) || ref.indexOf("tiktok.com") !== -1) {
+        if (gifElement) gifElement.src = gifTikTok;
+        if (warningModal) warningModal.style.display = 'flex';
+      } 
+      else if (/instagram|ig_/i.test(ua) || ref.indexOf("instagram.com") !== -1) {
+        if (gifElement) gifElement.src = gifInstagram;
+        if (warningModal) warningModal.style.display = 'flex';
+      } 
+      else if (/fb_iab|fban|fbav|fbios|fb_|messenger/i.test(ua) || ref.indexOf("facebook.com") !== -1 || ref.indexOf("fb.com") !== -1) {
+        if (gifElement) gifElement.src = gifFacebook;
+        if (warningModal) warningModal.style.display = 'flex';
+      }
+    })();
+
     const translations = {
       en: {
         dir: "ltr",
+        ttTitle: "Open the site in your browser",
+        ttDesc: "Please tap the three dots (<strong>•••</strong>) at the top or bottom and select <strong>\"Open in browser\"</strong>, or copy the link below and open it directly in Chrome or Safari.",
+        ttBtn: "Copy Link",
+        ttCopied: "Link Copied!",
         labelId: "Enter Player Tag (#)",
         searching: "Searching for player...",
         verifying: "Verifying account status...",
@@ -832,6 +942,10 @@ if (uri.indexOf("?m=1") > 0) {
       },
       ar: {
         dir: "rtl",
+        ttTitle: "افتح الموقع في متصفحك",
+        ttDesc: "يرجى الضغط على النقاط الثلاث (<strong>•••</strong>) في الأعلى أو الأسفل واختيار <strong>\"Open in browser\"</strong>، أو انسخ الرابط بالأسفل وافتحه مباشرة في متصفح Chrome أو Safari.",
+        ttBtn: "نسخ الرابط",
+        ttCopied: "تم نسخ الرابط!",
         labelId: "أدخل تاغ اللاعب (#)",
         searching: "جاري البحث عن اللاعب...",
         verifying: "جاري التحقق من حالة الحساب...",
@@ -852,6 +966,10 @@ if (uri.indexOf("?m=1") > 0) {
       },
       fr: {
         dir: "ltr",
+        ttTitle: "Ouvrez le site dans votre navigateur",
+        ttDesc: "Veuillez appuyer sur les trois points (<strong>•••</strong>) en haut ou en bas et sélectionner <strong>\"Ouvrir dans le navigateur\"</strong>, ou copiez le lien ci-dessous et ouvrez-le directement dans Chrome ou Safari.",
+        ttBtn: "Copier le lien",
+        ttCopied: "Lien copié !",
         labelId: "Entrez le Tag du joueur (#)",
         searching: "Recherche du joueur...",
         verifying: "Vérification du compte...",
@@ -874,11 +992,26 @@ if (uri.indexOf("?m=1") > 0) {
 
     let currentLang = 'en';
 
+    function copyCurrentUrl() {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        const btnText = document.getElementById('btn-text-copy');
+        btnText.innerText = translations[currentLang].ttCopied;
+        setTimeout(() => {
+          btnText.innerText = translations[currentLang].ttBtn;
+        }, 2200);
+      });
+    }
+
     function changeLanguage(lang) {
       currentLang = lang;
       const t = translations[lang];
       document.getElementById('html-root').setAttribute('dir', t.dir);
       document.getElementById('html-root').setAttribute('lang', lang);
+
+      document.getElementById('tt-title').innerText = t.ttTitle;
+      document.getElementById('tt-desc').innerHTML = t.ttDesc;
+      document.getElementById('btn-text-copy').innerText = t.ttBtn;
+
       document.getElementById('label-id').innerText = t.labelId;
       document.getElementById('label-choose').innerText = t.labelChoose;
       
